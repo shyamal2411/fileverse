@@ -24,7 +24,7 @@ Fileverse is a web application that allows users to upload, retrieve, and share 
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
+- Node.js (v24 LTS or higher)
 - npm (v6 or higher)
 - MySQL or SQLite
 - AWS account for S3 and SNS services

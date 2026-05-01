@@ -1,5 +1,4 @@
 import { s3Uploadv2 } from "../../services/s3Service.js";
-import jwt from "jsonwebtoken";
 import { AppDataSource } from "../../index.js";
 import { Document } from "../../models/Docs.js";
 import { User } from "../../models/User.js";
@@ -12,10 +11,7 @@ export const mergeAndUploadPdf = async (req, res) => {
     const userRepository = connection.getRepository(User);
     const files = req.files;
 
-    const token = req.header("Authorization").split(" ")[1];
-    // const topicArn = process.env.SNS_TOPIC_ARN;
-
-    const userId = jwt.verify(token, "secretKey").user.id;
+    const userId = req.userId;
 
     const user = await userRepository.findOneBy({ id: userId });
     const userEmail = user.email;

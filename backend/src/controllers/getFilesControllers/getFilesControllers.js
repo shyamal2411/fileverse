@@ -2,7 +2,6 @@ import express from "express";
 import { Document } from "../../models/Docs.js";
 import { User } from "../../models/User.js";
 import { AppDataSource } from "../../index.js";
-import jwt from "jsonwebtoken";
 import { publishToSns, subscribeToSns } from "../../services/snsService.js";
 
 export const getFiles = async (req, res) => {
@@ -15,8 +14,7 @@ export const getFiles = async (req, res) => {
     const documentRepository = connection.getRepository(Document);
     const userRepository = connection.getRepository(User);
 
-    const token = req.header("Authorization").split(" ")[1];
-    const userId = jwt.verify(token, "secretKey").user.id;
+    const userId = req.userId;
     // const topicArn = process.env.SNS_TOPIC_ARN;
     const documents = await documentRepository.findBy({ userId });
     const user = await userRepository.findOneBy({ id: userId });

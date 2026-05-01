@@ -36,7 +36,7 @@ export const login = async (req, res) => {
       },
     };
 
-    jwt.sign(payload, "secretKey", (err, token) => {
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "24h" }, (err, token) => {
       if (err) throw err;
       res.send({
         message: "Login successful",
